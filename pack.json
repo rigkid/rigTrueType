@@ -1,0 +1,13 @@
+{
+  "name": "rigTrueType",
+  "url": "https://github.com/rigkid/rigTrueType.git",
+  "ref": "main",
+  "version": "0.1.0",
+  "author": "Rigkid",
+  "license": "MIT Rigkid Contributors",
+  "description": "CPU TTF load / stamp / glyph vertices via stb_truetype. Not a present pack.",
+  "dependencies": [],
+  "include_paths": [
+    "src"
+  ]
+}

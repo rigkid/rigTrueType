@@ -1,0 +1,6 @@
+# Third-party notices (rigTrueType)
+
+## stb_truetype
+- Path: `third_party/stb/stb_truetype.h`
+- License: Public domain / MIT (see header)
+- Upstream: https://github.com/nothings/stb (v1.26)
