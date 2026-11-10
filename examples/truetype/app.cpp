@@ -4,7 +4,7 @@
 #include "core/RigKitEngine.h"
 #include "core/pack/MPack.h"
 #include "packs/rigComponent/src/rigComponent.h"
-#include "packs/rigImGui/src/IWindow.h"
+#include "packs/rigImGui/src/ImGuiPanel.h"
 #include "packs/rigImGui/src/MWindow.h"
 #include "packs/rigImGui/src/Mui.h"
 #include "packs/rigImGui/src/rigImGui.h"
@@ -18,10 +18,10 @@
 
 namespace {
 
-class GlyphWindow : public rigkit::IWindow {
+class GlyphWindow : public rigkit::ImGuiPanel {
   public:
 	explicit GlyphWindow(TrueTypeApp* app)
-		: IWindow("Glyph", ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoDocking |
+		: ImGuiPanel("Glyph", ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoDocking |
 							   ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoScrollbar),
 		  m_app(app) {}
 
@@ -36,7 +36,7 @@ class GlyphWindow : public rigkit::IWindow {
 		ImGui::SetNextWindowSize(ImVec2(std::max(360.f, vp->WorkSize.x - pad.x * 2.f),
 										std::max(280.f, vp->WorkSize.y - pad.y * 2.f)),
 								 ImGuiCond_FirstUseEver);
-		IWindow::render();
+		ImGuiPanel::render();
 	}
 
   protected:

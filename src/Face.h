@@ -22,6 +22,17 @@ struct Face {
  */
 bool loadFace(const std::string& nameOrPath, Face& out);
 
+/**
+ * @brief Load exactly the font file at @p path (no `fonts/` search, no fallback).
+ * @return false when the file is missing or is not a readable face.
+ */
+bool loadFaceFile(const std::string& path, Face& out);
+
+/**
+ * @brief Glyph index for @p codepoint, or 0 when the face has no glyph for it.
+ */
+int glyphIndex(const Face& face, int codepoint);
+
 struct GlyphCover {
 	int xoff = 0;
 	int yoff = 0;
@@ -42,9 +53,9 @@ bool stampCodepoint(const Face& face, int codepoint, float pixelHeight, GlyphCov
 float advanceCodepoint(const Face& face, int codepoint, float pixelHeight);
 
 /**
- * @brief Kerning in the same units as @p pixelHeight (rounded).
+ * @brief Kerning in the same units as @p pixelHeight.
  */
-int kernCodepoints(const Face& face, int a, int b, float pixelHeight);
+float kernCodepoints(const Face& face, int a, int b, float pixelHeight);
 
 /**
  * @brief Scale that maps font units onto @p pixelHeight.

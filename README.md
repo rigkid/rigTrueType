@@ -6,7 +6,10 @@ CODE trunk: open a TTF, stamp coverage, emit glyph contours. One upstream
 [stb_truetype](https://github.com/nothings/stb) (v1.26). STATIC, no ImGui, no GL,
 no `IRenderer`.
 
-Add `rigTrueType` to `app.json`, or list a leaf that depends on it.
+Add `rigTrueType` to `app.json`, or list a leaf that depends on it. Current
+leaves: **rigSvg** (thumbnail text stamp), **rigVectorEditor** (text to
+outline `CPaths`, measure, caret), **rigImTui** (Roboto atlas bake + kern).
+GPU text present is not this pack - see **rigVarFont** (Slug / atlas).
 
 ```cpp
 #include "Face.h"

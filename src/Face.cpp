@@ -91,6 +91,22 @@ bool loadFace(const std::string& nameOrPath, Face& out) {
 	return !roboto.empty() && loadFromPath(roboto, out);
 }
 
+bool loadFaceFile(const std::string& path, Face& out) {
+	out.bytes.clear();
+	if (path.empty()) {
+		return false;
+	}
+	return loadFromPath(std::filesystem::path(path), out);
+}
+
+int glyphIndex(const Face& face, int codepoint) {
+	stbtt_fontinfo info{};
+	if (!initInfo(face, info)) {
+		return 0;
+	}
+	return stbtt_FindGlyphIndex(&info, codepoint);
+}
+
 float scaleForPixelHeight(const Face& face, float pixelHeight) {
 	stbtt_fontinfo info{};
 	if (!initInfo(face, info) || pixelHeight <= 0.f) {
@@ -155,14 +171,13 @@ float advanceCodepoint(const Face& face, int codepoint, float pixelHeight) {
 	return static_cast<float>(adv) * scale;
 }
 
-int kernCodepoints(const Face& face, int a, int b, float pixelHeight) {
+float kernCodepoints(const Face& face, int a, int b, float pixelHeight) {
 	stbtt_fontinfo info{};
 	if (!initInfo(face, info)) {
-		return 0;
+		return 0.f;
 	}
 	const float scale = scaleForPixelHeight(face, pixelHeight);
-	const int kern = stbtt_GetCodepointKernAdvance(&info, a, b);
-	return static_cast<int>(std::lround(static_cast<float>(kern) * scale));
+	return static_cast<float>(stbtt_GetCodepointKernAdvance(&info, a, b)) * scale;
 }
 
 bool glyphOutline(const Face& face, int codepoint, float scale, std::vector<GlyphVertex>& out) {
