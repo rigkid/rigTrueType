@@ -22,7 +22,7 @@ class GlyphWindow : public rigkit::ImGuiPanel {
   public:
 	explicit GlyphWindow(TrueTypeApp* app)
 		: ImGuiPanel("Glyph", ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoDocking |
-							   ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoScrollbar),
+								  ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoScrollbar),
 		  m_app(app) {}
 
 	void render() override {
