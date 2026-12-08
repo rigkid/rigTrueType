@@ -32,9 +32,11 @@ range-check offsets.
 
 ## Example
 
+Specimen window: outline + coverage stamp + kerned sample word.
+
 ```bash
 cmake -S examples/truetype -B examples/truetype/build
-cmake --build examples/truetype/build --target truetype
+cmake --build examples/truetype/build --target example-truetype
 ```
 
 ## Style

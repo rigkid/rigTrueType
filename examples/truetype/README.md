@@ -2,12 +2,22 @@
 
 ![preview](img/preview.png)
 
-Load Roboto-Regular, stamp `A`, and draw the coverage plus outline vertices.
+Roboto specimen for **rigTrueType**: large outline `A`, coverage stamp, and a
+kerned `Type` sample using `stampCodepoint`, `glyphOutline`, `advanceCodepoint`,
+and `kernCodepoints`.
 
 ```bash
 cmake -S . -B build
-cmake --build build --target truetype
-./build/bin/truetype
+cmake --build build --target example-truetype
+./build/bin/example-truetype
 ```
 
-Preview capture (optional): set `RIGKIT_CAPTURE_PREVIEW=1` before running; PNG lands in `build/bin/data/export/`.
+From a RigKit host checkout:
+
+```bash
+cmake -S packs/rigTrueType/examples/truetype -B packs/rigTrueType/examples/truetype/build
+cmake --build packs/rigTrueType/examples/truetype/build --target example-truetype
+```
+
+Preview capture (optional): set `RIGKIT_CAPTURE_PREVIEW=1` before running; PNG
+lands in `build/bin/data/export/`.

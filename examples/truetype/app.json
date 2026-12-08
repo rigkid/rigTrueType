@@ -2,8 +2,8 @@
   "name": "truetype",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "rigTrueType example - stamp a glyph and list its outline",
-  "window": { "width": 720, "height": 480, "title": "rigTrueType - truetype" },
+  "description": "rigTrueType specimen - Roboto stamp, outline, and kerned sample",
+  "window": { "width": 980, "height": 680, "title": "rigTrueType" },
   "dependencies": [
     {
       "name": "rigComponent",
