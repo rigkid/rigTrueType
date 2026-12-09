@@ -311,14 +311,14 @@ void TrueTypeApp::setup() {
 		}
 	}
 
-	if (auto* mui = rigkit::authorMui(*m_engine)) {
+	if (auto* mui = rigkit::rigImGui::mui(m_engine)) {
 		if (auto* wm = mui->getWindowManager()) {
 			wm->createWindow<SpecimenWindow>(this);
 			wm->showWindow("Specimen");
 			spdlog::info("truetype - Specimen window ready");
 		}
 	} else {
-		spdlog::warn("truetype - no authorMui; Specimen window skipped");
+		spdlog::warn("truetype - no rigImGui::mui; Specimen window skipped");
 	}
 
 	if (const char* cap = std::getenv("RIGKIT_CAPTURE_PREVIEW")) {
@@ -332,7 +332,7 @@ void TrueTypeApp::update(float) {
 		return;
 	}
 	if (m_frames == 90) {
-		if (auto* mui = rigkit::authorMui(*m_engine)) {
+		if (auto* mui = rigkit::rigImGui::mui(m_engine)) {
 			mui->requestExportPng();
 		}
 	} else if (m_frames == 100) {
